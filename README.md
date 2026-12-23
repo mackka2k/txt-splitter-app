@@ -23,5 +23,5 @@ The executable is generated at `dist/TextFileSplitter.exe`. Run `clean.bat` to r
 ## Tests
 
 ```sh
-python -m unittest test_splitter
+python test_splitter.py
 ```
