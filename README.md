@@ -1,33 +1,27 @@
 # Text File Splitter
 
-Splits files. Filters comments (`#`) and empty lines automatically because nobody wants junk in their chunks.
+Windows desktop utility for splitting UTF-8 text files into configurable line-count chunks. Blank lines and lines beginning with `#` (after leading whitespace) are excluded. Results are saved in `hosts_chunks/`.
 
-## How to use (for people who read docs)
+Built with Python and CustomTkinter.
 
-### Use the EXE (Recommended)
-1. Go to `dist/`.
-2. Run `TextFileSplitter.exe`. No, you don't need to install anything.
+## Run
 
-### Build it yourself (if you must)
-1. Install dependencies: `pip install customtkinter Pillow pyinstaller`
-2. Run `build.bat`.
-3. Wait for PyInstaller to do its thing.
+```sh
+pip install customtkinter Pillow
+python main.py
+```
 
-### Clean up the mess
-- Run `clean.bat`. It nukes `build/`, `dist/`, and other junk.
+## Build (Windows)
 
-### Run from source (dev mode)
-- `python main.py`
+```bat
+pip install pyinstaller
+build.bat
+```
 
-## Logic
-- **Input**: UTF-8 text.
-- **Output**: UTF-8 chunks in `hosts_chunks/`.
-- **Filtering**: Lines starting with `#` are ignored. Whitespace is stripped.
+The executable is generated at `dist/TextFileSplitter.exe`. Run `clean.bat` to remove generated build files.
 
-## Stats
-- GUI: `customtkinter` (retro style, obviously).
-- Logic: `python` (simplicity over C# bloat).
-- Window: 650x520 (Fixed size. Don't try to stretch it).
+## Tests
 
----
-*Legacy code removed. Move fast, break things, then fix them in Python.*
+```sh
+python -m unittest test_splitter
+```
